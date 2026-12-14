@@ -1,0 +1,17 @@
+/Library/
+/Logs/
+/Temp/
+/Obj/
+/UserSettings/
+/Builds/
+/Build/
+.vs/
+.idea/
+*.sln
+*.csproj
+*.p12
+*.mobileprovision
+*.ulf
+*.p8
+.env
+.DS_Store

@@ -46,7 +46,9 @@ namespace Game.Player
             i.move = TouchPad.Active ? TouchPad.Move : new Vector2((kb.dKey.isPressed ? 1f : 0f) - (kb.aKey.isPressed ? 1f : 0f), (kb.wKey.isPressed ? 1f : 0f) - (kb.sKey.isPressed ? 1f : 0f));
             Vector2 d = (TouchPad.Active ? TouchPad.Look : mouse.delta.ReadValue());
             float slow = Mathf.Lerp(1f, 0.6f, op.AdsAmount);
-            i.look = new Vector2(d.x, d.y) * (sensitivity * SensitivityScale * slow);
+            i.look = TouchPad.Active
+                ? d * (.145f * Mathf.Lerp(1f, MobileOptions.P.focus, op.AdsAmount))
+                : d * (sensitivity * SensitivityScale * slow);
             i.sprint = (TouchPad.Active ? TouchPad.Hold(Key.LeftShift) : kb.leftShiftKey.isPressed);
             if ((TouchPad.Active ? TouchPad.Press(Key.C) : kb.cKey.wasPressedThisFrame)) _crouch = !_crouch;
             if (i.sprint && i.move.y > 0.5f) _crouch = false;

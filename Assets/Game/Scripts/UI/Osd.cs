@@ -34,7 +34,7 @@ namespace Game.UI
         static GUIStyle Style(int size, TextAnchor anchor)
         {
             if (_font == null)
-                _font = Font.CreateDynamicFontFromOSFont(new[] { "Menlo", "Consolas", "Lucida Console", "Courier New" }, 32);
+                _font = Font.CreateDynamicFontFromOSFont(new[] { "Roboto", "Menlo", "Arial", "Consolas", "Lucida Console", "Courier New" }, 32);
             _style ??= new GUIStyle { richText = true, wordWrap = false };
             _style.font = _font;
             _style.fontSize = Mathf.Max(8, Mathf.RoundToInt(size * Scale));

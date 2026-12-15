@@ -112,7 +112,7 @@ namespace Game.Match
             Physics.IgnoreLayerCollision(Layers.Character, Layers.Debris, true);
             Physics.IgnoreLayerCollision(Layers.Hitbox, Layers.Debris, true);
             Physics.IgnoreLayerCollision(Layers.Debris, Layers.Debris, true);
-            Application.targetFrameRate = TouchPad.Active ? 60 : -1;
+            Application.targetFrameRate = TouchPad.Active ? MobileOptions.Rate : -1;
             ImpactFx.Ensure();
             Steadiness = PlayerPrefs.GetInt("steadiness", 1);
             Map = FindAnyObjectByType<DefuseMap>();
@@ -342,7 +342,7 @@ namespace Game.Match
             MenuRows.Add(MenuRow.Mode);
             if (mode != GameMode.Defuse) MenuRows.Add(MenuRow.Primary);     // the bomb mode sells weapons instead
             MenuRows.Add(MenuRow.Camera);
-            MenuRows.Add(MenuRow.Mouse);
+            if (!TouchPad.Active) MenuRows.Add(MenuRow.Mouse);
             MenuRows.Add(MenuRow.Autoplay);
             if (otherScene != "") MenuRows.Add(MenuRow.Map);
             if (Game.UI.StageHub.Available) MenuRows.Add(MenuRow.Stages);
@@ -558,12 +558,12 @@ namespace Game.Match
                 return;
             }
 
-            if (TouchPad.Press(Key.Escape)) SetPaused(!Paused);
+            if (TouchPad.Press(Key.Escape) || (TouchPad.Active && !MobileOptions.Open && kb != null && kb.escapeKey.wasPressedThisFrame && !TouchPad.Closing)) SetPaused(!Paused);
             if (Paused && TouchPad.Press(Key.Backspace)) { SetPaused(false); Clear(); if (Defuse != null) Defuse.Clear(); Set(MatchState.Menu); return; }
             if (TouchPad.Press(Key.F9)) SetAutoplay(!autoplay);
             if (kb != null)
             {
-                if (kb.escapeKey.wasPressedThisFrame) { SetPaused(!Paused); LockCursor(!Paused); }
+                if (!TouchPad.Active && kb.escapeKey.wasPressedThisFrame) { SetPaused(!Paused); LockCursor(!Paused); }
                 if (Paused && kb.backspaceKey.wasPressedThisFrame) { SetPaused(false); Clear(); if (Defuse != null) Defuse.Clear(); LockCursor(false); Set(MatchState.Menu); return; }
                 if (kb.f9Key.wasPressedThisFrame) SetAutoplay(!autoplay);
                 if (kb.f3Key.wasPressedThisFrame) rig.SetMode(rig.mode == ViewMode.Free ? ViewMode.Bodycam : ViewMode.Free);

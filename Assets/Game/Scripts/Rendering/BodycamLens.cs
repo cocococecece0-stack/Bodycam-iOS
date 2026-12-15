@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 
 namespace Game.Rendering
 {
@@ -44,6 +44,24 @@ namespace Game.Rendering
 
         public void Apply(Material m)
         {
+            if (TouchPad.Active)
+            {
+                var p = MobileOptions.P;
+                float k=p.lens;
+                m.SetFloat(Fisheye, fisheye ? fisheyeAmount*k : 0);
+                m.SetFloat(Chromatic, chromatic ? chromaticAmount*k*.22f : 0);
+                m.SetFloat(Vignette, vignette ? vignetteAmount*k*.75f : 0);
+                m.SetFloat(VignetteRadius, vignetteRadius);
+                m.SetFloat(Falloff, vignette ? falloff*k*.8f : 0);
+                m.SetFloat(Grain, grain ? grainAmount*p.noise : 0);
+                m.SetFloat(Compression, compression && p.quality>0 ? compressionAmount*k*.14f : 0);
+                m.SetFloat(Sharpen, p.quality==0 ? 0 : .24f);
+                m.SetFloat(Saturation, .97f);
+                m.SetFloat(Split,split);
+                m.SetFloat(NoiseTime,Time.unscaledTime % 64f);
+                m.SetColor(EdgeTint,edgeTint);
+                return;
+            }
             m.SetFloat(Fisheye, fisheye ? fisheyeAmount : 0f);
             m.SetFloat(Chromatic, chromatic ? chromaticAmount : 0f);
             m.SetFloat(Vignette, vignette ? vignetteAmount : 0f);

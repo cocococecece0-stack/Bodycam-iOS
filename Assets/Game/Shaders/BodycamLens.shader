@@ -101,10 +101,13 @@ Shader "Hidden/Game/BodycamLens"
                 float3 col = float3(Fetch(uvR).r, Fetch(uvG).g, Fetch(uvB).b);
 
                 // In-camera sharpening: cheap unsharp mask, gives the haloed "action cam" edges.
+                if (_Sharpen > 0.001)
+                {
                 float2 px = _BlitTexture_TexelSize.xy * 1.25;
                 float3 blur = (Fetch(uvG + float2(px.x, 0)) + Fetch(uvG - float2(px.x, 0)) +
                                Fetch(uvG + float2(0, px.y)) + Fetch(uvG - float2(0, px.y))) * 0.25;
                 col += (col - blur) * _Sharpen;
+                }
 
                 // Codec: chroma carried at a quarter of the resolution, luma banded in the shadows.
                 if (_Compression > 0.001)

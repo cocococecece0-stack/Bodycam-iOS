@@ -164,14 +164,14 @@ namespace Game
             Circle(Key.E,">",229,570,112,true);
             Circle(Key.T,"ВИД",381,570,108,true);
             Circle(Shoot,"",168,320,190);
-            Circle(Key.Z,"",366,333,142);
+            Circle(Key.Z,"",386,333,142);
             Circle(Key.Space,"",83,520,126);
             Circle(Key.C,"",90,113,124);
             Circle(Key.R,"",267,114,126);
             Circle(Key.F,"USE",276,540,124);
             Circle(Key.V,"РЕЖ",430,113,108);
             Circle(Key.Digit1,"1",482,280,98,true);
-            Circle(Key.Digit2,"2",587,562,105);
+            Circle(Key.Digit2,"2",482,133,98,true);
         }
         static Vector2 Position(FingerTouch t)
             => new Vector2(t.screenPosition.x,Screen.height-t.screenPosition.y)/Osd.Scale;
